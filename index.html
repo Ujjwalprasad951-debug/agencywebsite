@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlueNova Digital | Premium Digital Agency</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    ::selection{
+      background:#3b82f6;
+      color:white;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:linear-gradient(to bottom,#3b82f6,#8b5cf6);
+      border-radius:20px;
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .gradient-text{
+      background:linear-gradient(to right,#60a5fa,#a78bfa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-bg{
+      background:
+      radial-gradient(circle at top left, rgba(59,130,246,0.25), transparent 40%),
+      radial-gradient(circle at bottom right, rgba(139,92,246,0.25), transparent 40%),
+      #050816;
+    }
+
+    .card-hover{
+      transition:0.4s ease;
+    }
+
+    .card-hover:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(59,130,246,0.3);
+    }
+
+    .btn-premium{
+      background:linear-gradient(to right,#3b82f6,#8b5cf6);
+      transition:0.4s ease;
+    }
+
+    .btn-premium:hover{
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:0 0 25px rgba(59,130,246,0.5);
+    }
+
+    #progressBar{
+      position:fixed;
+      top:0;
+      left:0;
+      height:4px;
+      background:linear-gradient(to right,#3b82f6,#8b5cf6);
+      width:0%;
+      z-index:99999;
+    }
+
+    .floating{
+      animation:floating 4s ease-in-out infinite;
+    }
+
+    @keyframes floating{
+      0%{transform:translateY(0px);}
+      50%{transform:translateY(-15px);}
+      100%{transform:translateY(0px);}
+    }
+
+    .glow{
+      box-shadow:0 0 80px rgba(59,130,246,0.25);
+    }
+
+    .portfolio-img{
+      height:220px;
+      width:100%;
+      object-fit:cover;
+    }
+
+    .faq-item{
+      transition:0.3s;
+    }
+
+    .faq-answer{
+      display:none;
+    }
+
+    .loader{
+      position:fixed;
+      inset:0;
+      background:#050816;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:999999;
+      transition:1s;
+    }
+
+    .loader-circle{
+      width:70px;
+      height:70px;
+      border:5px solid rgba(255,255,255,0.1);
+      border-top:5px solid #3b82f6;
+      border-radius:50%;
+      animation:spin 1s linear infinite;
+    }
+
+    @keyframes spin{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    .backToTop{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      background:linear-gradient(to right,#3b82f6,#8b5cf6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      z-index:9999;
+      opacity:0;
+      transition:0.4s;
+    }
+
+    .backToTop.show{
+      opacity:1;
+    }
+
+    .grid-bg{
+      background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size:40px 40px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-circle"></div>
+</div>
+
+<!-- Scroll Progress -->
+<div id="progressBar"></div>
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 glass">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-black gradient-text">BlueNova Digital</h1>
+
+    <div class="hidden md:flex gap-8 text-sm font-medium">
+      <a href="#about" class="hover:text-blue-400">About</a>
+      <a href="#services" class="hover:text-blue-400">Services</a>
+      <a href="#portfolio" class="hover:text-blue-400">Portfolio</a>
+      <a href="#contact" class="hover:text-blue-400">Contact</a>
+    </div>
+
+    <a href="#contact" class="btn-premium px-5 py-3 rounded-full text-sm font-semibold">
+      Get Started
+    </a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="min-h-screen flex items-center hero-bg grid-bg relative overflow-hidden">
+
+  <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full blur-[120px] opacity-20"></div>
+  <div class="absolute bottom-10 right-10 w-72 h-72 bg-purple-500 rounded-full blur-[120px] opacity-20"></div>
+
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center pt-28">
+
+    <div data-aos="fade-right">
+      <span class="glass px-4 py-2 rounded-full text-sm text-blue-300 inline-block mb-6">
+        Premium Web Design Agency
+      </span>
+
+      <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+        We Build
+        <span class="gradient-text">Premium Websites</span>
+        That Help Businesses Grow
+      </h1>
+
+      <p class="text-gray-300 text-lg leading-relaxed mb-8">
+        BlueNova Digital creates luxury modern websites for restaurants, clinics,
+        startups, salons, gyms, sweet shops and growing brands.
+      </p>
+
+      <div class="flex flex-wrap gap-4">
+        <a href="#portfolio" class="btn-premium px-8 py-4 rounded-full font-semibold">
+          View Portfolio
+        </a>
+
+        <a href="https://wa.me/919818836357" target="_blank"
+          class="glass px-8 py-4 rounded-full font-semibold hover:bg-white/10">
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+
+    <div class="relative floating" data-aos="fade-left">
+      <img
+        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop"
+        class="rounded-3xl glow"
+      />
+    </div>
+
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-28">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+
+    <div data-aos="fade-up">
+      <img
+        src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
+        class="rounded-3xl"
+      />
+    </div>
+
+    <div data-aos="fade-left">
+      <h2 class="text-5xl font-black mb-6">
+        About <span class="gradient-text">BlueNova</span>
+      </h2>
+
+      <p class="text-gray-300 leading-relaxed mb-6 text-lg">
+        We design high-converting premium websites with modern aesthetics,
+        luxury animations, responsive layouts, and powerful branding.
+      </p>
+
+      <div class="grid grid-cols-2 gap-6 mt-10">
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="text-3xl font-bold gradient-text">50+</h3>
+          <p class="text-gray-400 mt-2">Projects Designed</p>
+        </div>
+
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="text-3xl font-bold gradient-text">100%</h3>
+          <p class="text-gray-400 mt-2">Mobile Responsive</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-28 bg-white/5">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-20" data-aos="fade-up">
+      <h2 class="text-5xl font-black mb-4">
+        Our <span class="gradient-text">Services</span>
+      </h2>
+
+      <p class="text-gray-400 text-lg">
+        Premium digital solutions for modern businesses.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="glass p-8 rounded-3xl card-hover" data-aos="zoom-in">
+        <i class="fa-solid fa-laptop-code text-4xl text-blue-400 mb-6"></i>
+        <h3 class="text-2xl font-bold mb-4">Business Websites</h3>
+        <p class="text-gray-400">Premium websites designed to convert visitors into customers.</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl card-hover" data-aos="zoom-in">
+        <i class="fa-solid fa-burger text-4xl text-purple-400 mb-6"></i>
+        <h3 class="text-2xl font-bold mb-4">Restaurant Websites</h3>
+        <p class="text-gray-400">Elegant restaurant and cafe websites with luxury UI.</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl card-hover" data-aos="zoom-in">
+        <i class="fa-solid fa-cake-candles text-4xl text-pink-400 mb-6"></i>
+        <h3 class="text-2xl font-bold mb-4">Sweet Shop Websites</h3>
+        <p class="text-gray-400">Beautiful sweet shop designs with rich premium aesthetics.</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl card-hover" data-aos="zoom-in">
+        <i class="fa-solid fa-hospital text-4xl text-cyan-400 mb-6"></i>
+        <h3 class="text-2xl font-bold mb-4">Clinic Websites</h3>
+        <p class="text-gray-400">Professional medical websites with trust-focused design.</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl card-hover" data-aos="zoom-in">
+        <i class="fa-solid fa-chart-line text-4xl text-green-400 mb-6"></i>
+        <h3 class="text-2xl font-bold mb-4">SEO Optimization</h3>
+        <p class="text-gray-400">Optimized structure for better visibility and ranking.</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl card-hover" data-aos="zoom-in">
+        <i class="fa-solid fa-mobile-screen-button text-4xl text-yellow-400 mb-6"></i>
+        <h3 class="text-2xl font-bold mb-4">Responsive Design</h3>
+        <p class="text-gray-400">Flawless experience across all devices and screen sizes.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose -->
+<section class="py-28">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-20">
+      <h2 class="text-5xl font-black">
+        Why <span class="gradient-text">Choose Us</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-8">
+
+      <div class="glass p-8 rounded-3xl text-center card-hover">
+        <i class="fa-solid fa-bolt text-4xl text-blue-400 mb-5"></i>
+        <h3 class="font-bold text-xl mb-3">Fast Delivery</h3>
+        <p class="text-gray-400">Quick and smooth deployment.</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl text-center card-hover">
+        <i class="fa-solid fa-shield-halved text-4xl text-purple-400 mb-5"></i>
+        <h3 class="font-bold text-xl mb-3">Premium Quality</h3>
+        <p class="text-gray-400">Luxury UI inspired by top startups.</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl text-center card-hover">
+        <i class="fa-solid fa-ranking-star text-4xl text-pink-400 mb-5"></i>
+        <h3 class="font-bold text-xl mb-3">SEO Friendly</h3>
+        <p class="text-gray-400">Optimized for better online reach.</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl text-center card-hover">
+        <i class="fa-solid fa-headset text-4xl text-green-400 mb-5"></i>
+        <h3 class="font-bold text-xl mb-3">Support</h3>
+        <p class="text-gray-400">Dedicated client assistance.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section id="portfolio" class="py-28 bg-white/5">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-20">
+      <h2 class="text-5xl font-black mb-4">
+        Featured <span class="gradient-text">Projects</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Card -->
+      <div class="glass rounded-3xl overflow-hidden card-hover">
+        <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1200&auto=format&fit=crop" class="portfolio-img">
+
+        <div class="p-7">
+          <h3 class="text-2xl font-bold mb-3">Saffron Spice Delight</h3>
+          <p class="text-gray-400 mb-5">Luxury sweet shop website experience.</p>
+
+          <a href="https://saffron-spice-delight.lovable.app/" target="_blank"
+            class="btn-premium px-5 py-3 rounded-full inline-block">
+            Live Preview
+          </a>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="glass rounded-3xl overflow-hidden card-hover">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1200&auto=format&fit=crop" class="portfolio-img">
+
+        <div class="p-7">
+          <h3 class="text-2xl font-bold mb-3">Clinic Website</h3>
+          <p class="text-gray-400 mb-5">Modern healthcare experience with premium design.</p>
+
+          <a href="https://clinicwebsite-jet.vercel.app/" target="_blank"
+            class="btn-premium px-5 py-3 rounded-full inline-block">
+            Live Preview
+          </a>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="glass rounded-3xl overflow-hidden card-hover">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" class="portfolio-img">
+
+        <div class="p-7">
+          <h3 class="text-2xl font-bold mb-3">Luxury Restaurant</h3>
+          <p class="text-gray-400 mb-5">Elegant modern restaurant landing page.</p>
+
+          <button class="btn-premium px-5 py-3 rounded-full">
+            Demo Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="glass rounded-3xl overflow-hidden card-hover">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" class="portfolio-img">
+
+        <div class="p-7">
+          <h3 class="text-2xl font-bold mb-3">Gym Website</h3>
+          <p class="text-gray-400 mb-5">Bold high-energy fitness website design.</p>
+
+          <button class="btn-premium px-5 py-3 rounded-full">
+            Demo Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="glass rounded-3xl overflow-hidden card-hover">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" class="portfolio-img">
+
+        <div class="p-7">
+          <h3 class="text-2xl font-bold mb-3">AI Startup</h3>
+          <p class="text-gray-400 mb-5">Modern SaaS landing page for AI companies.</p>
+
+          <button class="btn-premium px-5 py-3 rounded-full">
+            Demo Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="glass rounded-3xl overflow-hidden card-hover">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1200&auto=format&fit=crop" class="portfolio-img">
+
+        <div class="p-7">
+          <h3 class="text-2xl font-bold mb-3">Luxury Salon</h3>
+          <p class="text-gray-400 mb-5">Premium salon website with elegant UI.</p>
+
+          <button class="btn-premium px-5 py-3 rounded-full">
+            Demo Project
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-28">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-20">
+      <h2 class="text-5xl font-black">
+        Client <span class="gradient-text">Testimonials</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="glass p-8 rounded-3xl">
+        <p class="text-gray-300 mb-6">
+          “Amazing premium website design and smooth experience. Highly recommended.”
+        </p>
+
+        <h4 class="font-bold">Restaurant Owner</h4>
+      </div>
+
+      <div class="glass p-8 rounded-3xl">
+        <p class="text-gray-300 mb-6">
+          “Our clinic website now looks modern and trustworthy.”
+        </p>
+
+        <h4 class="font-bold">Healthcare Client</h4>
+      </div>
+
+      <div class="glass p-8 rounded-3xl">
+        <p class="text-gray-300 mb-6">
+          “BlueNova delivered a beautiful responsive website quickly.”
+        </p>
+
+        <h4 class="font-bold">Business Founder</h4>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="py-28 bg-white/5">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-20">
+      <h2 class="text-5xl font-black">
+        Our <span class="gradient-text">Process</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-8">
+
+      <div class="glass p-8 rounded-3xl text-center">
+        <h3 class="text-5xl font-black gradient-text mb-4">01</h3>
+        <p class="text-gray-400">Discovery & Planning</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl text-center">
+        <h3 class="text-5xl font-black gradient-text mb-4">02</h3>
+        <p class="text-gray-400">UI/UX Design</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl text-center">
+        <h3 class="text-5xl font-black gradient-text mb-4">03</h3>
+        <p class="text-gray-400">Development</p>
+      </div>
+
+      <div class="glass p-8 rounded-3xl text-center">
+        <h3 class="text-5xl font-black gradient-text mb-4">04</h3>
+        <p class="text-gray-400">Launch & Support</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-28">
+  <div class="max-w-4xl mx-auto px-6">
+
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-black">
+        Frequently Asked <span class="gradient-text">Questions</span>
+      </h2>
+    </div>
+
+    <div class="space-y-6">
+
+      <div class="faq-item glass rounded-2xl p-6">
+        <div class="faq-question flex justify-between cursor-pointer">
+          <h3 class="font-bold text-lg">How long does a website take?</h3>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="faq-answer mt-4 text-gray-400">
+          Most projects are completed within a few days depending on complexity.
+        </div>
+      </div>
+
+      <div class="faq-item glass rounded-2xl p-6">
+        <div class="faq-question flex justify-between cursor-pointer">
+          <h3 class="font-bold text-lg">Do you provide mobile responsive design?</h3>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="faq-answer mt-4 text-gray-400">
+          Yes, every website is optimized for all devices.
+        </div>
+      </div>
+
+      <div class="faq-item glass rounded-2xl p-6">
+        <div class="faq-question flex justify-between cursor-pointer">
+          <h3 class="font-bold text-lg">Can you redesign old websites?</h3>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="faq-answer mt-4 text-gray-400">
+          Absolutely. We specialize in modern redesign experiences.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-28 bg-white/5">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-20">
+      <h2 class="text-5xl font-black">
+        Contact <span class="gradient-text">Us</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12">
+
+      <!-- Form -->
+      <div class="glass p-8 rounded-3xl">
+        <form class="space-y-6">
+
+          <input type="text" placeholder="Your Name"
+            class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 outline-none">
+
+          <input type="email" placeholder="Your Email"
+            class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 outline-none">
+
+          <textarea rows="6" placeholder="Your Message"
+            class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 outline-none"></textarea>
+
+          <button type="submit"
+            class="btn-premium px-8 py-4 rounded-full font-semibold">
+            Send Message
+          </button>
+
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div class="space-y-8">
+
+        <div class="glass p-8 rounded-3xl">
+          <h3 class="text-2xl font-bold mb-6">Contact Details</h3>
+
+          <div class="space-y-4 text-gray-300">
+
+            <p>
+              <i class="fa-solid fa-envelope text-blue-400 mr-3"></i>
+              K89770053@gmail.com
+            </p>
+
+            <p>
+              <i class="fa-solid fa-phone text-green-400 mr-3"></i>
+              9818836357
+            </p>
+
+            <p>
+              <i class="fa-solid fa-location-dot text-pink-400 mr-3"></i>
+              South Extension (South Ex), New Delhi
+            </p>
+
+          </div>
+
+          <div class="flex gap-5 mt-8 text-2xl">
+            <a href="#"><i class="fab fa-instagram hover:text-pink-400"></i></a>
+            <a href="#"><i class="fab fa-facebook hover:text-blue-400"></i></a>
+            <a href="#"><i class="fab fa-linkedin hover:text-cyan-400"></i></a>
+            <a href="#"><i class="fab fa-x-twitter hover:text-white"></i></a>
+          </div>
+
+          <a href="https://wa.me/919818836357" target="_blank"
+            class="btn-premium px-8 py-4 rounded-full inline-block mt-8">
+            Chat on WhatsApp
+          </a>
+        </div>
+
+        <!-- Map -->
+        <div class="rounded-3xl overflow-hidden">
+          <iframe
+            src="https://www.google.com/maps?q=South+Extension+New+Delhi&output=embed"
+            width="100%"
+            height="300"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy">
+          </iframe>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-12 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+
+    <div>
+      <h2 class="text-3xl font-black gradient-text">BlueNova Digital</h2>
+      <p class="text-gray-400 mt-2">
+        Premium websites for modern businesses.
+      </p>
+    </div>
+
+    <div class="text-gray-400 text-sm">
+      © 2026 BlueNova Digital. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<!-- Back To Top -->
+<div class="backToTop" id="backToTop">
+  <i class="fa-solid fa-arrow-up"></i>
+</div>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+  AOS.init({
+    duration:1000,
+    once:true
+  });
+
+  // Loader
+  window.addEventListener("load",()=>{
+    setTimeout(()=>{
+      document.getElementById("loader").style.opacity="0";
+      document.getElementById("loader").style.visibility="hidden";
+    },1000);
+  });
+
+  // Scroll Progress
+  window.addEventListener("scroll",()=>{
+
+    let scrollTop=document.documentElement.scrollTop;
+    let scrollHeight=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+
+    let progress=(scrollTop/scrollHeight)*100;
+
+    document.getElementById("progressBar").style.width=progress+"%";
+
+    // Back To Top
+    if(scrollTop>400){
+      document.getElementById("backToTop").classList.add("show");
+    }else{
+      document.getElementById("backToTop").classList.remove("show");
+    }
+
+  });
+
+  // Back To Top Click
+  document.getElementById("backToTop").addEventListener("click",()=>{
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll(".faq-question").forEach(item=>{
+
+    item.addEventListener("click",()=>{
+
+      const answer=item.nextElementSibling;
+
+      if(answer.style.display==="block"){
+        answer.style.display="none";
+      }else{
+        answer.style.display="block";
+      }
+
+    });
+
+  });
+
+  // GSAP Animations
+  gsap.from("nav",{
+    y:-80,
+    opacity:0,
+    duration:1
+  });
+
+  gsap.from(".hero-bg h1",{
+    y:50,
+    opacity:0,
+    duration:1.2,
+    delay:0.2
+  });
+
+  gsap.from(".hero-bg p",{
+    y:40,
+    opacity:0,
+    duration:1.2,
+    delay:0.4
+  });
+
+  gsap.from(".hero-bg a",{
+    y:30,
+    opacity:0,
+    duration:1,
+    delay:0.6,
+    stagger:0.2
+  });
+
+</script>
+
+</body>
+</html>
